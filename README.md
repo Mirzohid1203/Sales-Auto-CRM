@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sales Auto CRM 🚀
 
-## Getting Started
+Professional SaaS CRM with AI Automation and Telegram Integration.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **📊 Dashboard**: Real-time stats, revenue tracking, and recent leads.
+- **👥 Leads Management**: Full CRUD operations for lead management.
+- **🏗️ Pipeline (Kanban)**: Drag & drop leads between sales stages.
+- **💬 Messaging System**: Real-time chat with leads, with an **AI Reply** assistant.
+- **🤖 Telegram Bot**: 
+  - Automatic lead creation from Telegram messages.
+  - Real-time message synchronization with the CRM.
+  - **Auto-reply** using OpenAI logic.
+- **🧠 AI Sales Assistant**: 
+  - Generates professional Uzbek sales replies.
+  - Automated follow-up for inactive leads (24h+).
+- **🔐 Authentication**: Secure Firebase Auth (Login, Register, Logout).
+- **🎨 Premium UI/UX**: SaaS-grade design (Stripe-like) with animations and responsive layout.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend**: Next.js (App Router), TypeScript, Tailwind CSS, Lucide Icons, Framer Motion.
+- **Backend**: Next.js API Routes.
+- **Database**: Firebase Firestore.
+- **Auth**: Firebase Authentication.
+- **AI**: OpenAI API (GPT-3.5 Turbo).
+- **Bot**: Telegram Bot API.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Setup & Installation
 
-## Learn More
+1. **Clone the repository**:
+   ```bash
+   git clone <repo-url>
+   cd "Sales Auto CRM"
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies**:
+   ```bash
+   npm install --legacy-peer-deps
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Configure Environment Variables**:
+   Create a `.env.local` file and add your credentials:
+   ```env
+   NEXT_PUBLIC_FIREBASE_API_KEY=your_key
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_domain
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_id
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_bucket
+   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_id
+   NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+   OPENAI_API_KEY=your_openai_key
+   TELEGRAM_BOT_TOKEN=your_bot_token
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+5. **Telegram Webhook Setup**:
+   Go to **Settings** in the CRM, copy the **Webhook URL**, and set it using Telegram's API:
+   `https://api.telegram.org/bot<token>/setWebhook?url=<your-crm-webhook-url>`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📁 Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/`: App router pages and API routes.
+- `src/components/`: Reusable UI components.
+- `src/lib/`: Firebase and custom utility functions.
+- `src/context/`: Authentication context and global state.
+- `src/types/`: TypeScript definitions for Leads, Messages, etc.
+
+## 📊 Firestore Collections
+
+- **users**: User profiles and bot settings.
+- **leads**: Lead details, source, and status.
+- **deals**: Sales outcomes and revenue.
+- **messages**: Real-time chat history.
+
+---
+
+Built with ❤️ for Sales Automation Professionals.
